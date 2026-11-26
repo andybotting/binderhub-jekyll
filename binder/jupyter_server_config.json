@@ -1,0 +1,15 @@
+{
+  "ServerProxy": {
+    "servers": {
+      "jekyll": {
+        "command": ["jekyll-serve", "{port}", "{base_url}"],
+        "absolute_url": true,
+        "timeout": 180,
+        "new_browser_tab": true,
+        "launcher_entry": {
+          "title": "Jekyll site"
+        }
+      }
+    }
+  }
+}

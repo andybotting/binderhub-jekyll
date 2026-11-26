@@ -1,0 +1,17 @@
+name: binderhub-jekyll
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  # Ruby toolchain for Jekyll. Compilers and make are needed to build
+  # native gem extensions (e.g. eventmachine, ffi) during bundle install.
+  - ruby=3.3
+  - compilers
+  - make
+  - pkg-config
+  # VS Code in the browser
+  - code-server
+  - pip
+  - pip:
+      - jupyter-server-proxy
+      - jupyter-vscode-proxy

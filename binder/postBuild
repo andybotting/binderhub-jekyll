@@ -1,0 +1,25 @@
+#!/bin/bash
+# Runs once at image build time, as the notebook user, from the repo root.
+set -euxo pipefail
+
+# Gems install into the conda environment (outside $HOME), so they survive
+# a persistent home directory being mounted over $HOME at runtime.
+gem install --no-document bundler jekyll
+
+if [ -f Gemfile ]; then
+    bundle install
+fi
+
+# Jekyll preview, proxied through Jupyter at <base_url>jekyll/
+# Note: this must be a top-level config file. jupyter_server only reads
+# extension enable flags from jupyter_server_config.d/*.json, so a
+# ServerProxy setting placed there is silently ignored.
+install -m 0755 binder/jekyll-serve "${NB_PYTHON_PREFIX}/bin/jekyll-serve"
+install -m 0644 binder/jupyter_server_config.json \
+    "${NB_PYTHON_PREFIX}/etc/jupyter/jupyter_server_config.json"
+
+# VS Code extensions from Open VSX. Not fatal: a marketplace outage
+# shouldn't break the whole image build.
+for ext in redhat.vscode-yaml yzhang.markdown-all-in-one; do
+    code-server --install-extension "$ext" || echo "WARNING: failed to install $ext"
+done

@@ -1,0 +1,13 @@
+title: Jekyll on BinderHub
+description: A starter Jekyll site running on the Nectar BinderHub.
+theme: minima
+plugins:
+  - jekyll-feed
+
+# Keep the environment config and tooling out of the built site
+exclude:
+  - binder/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

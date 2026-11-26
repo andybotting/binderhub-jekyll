@@ -1,0 +1,22 @@
+#!/bin/bash
+# Launched by jupyter-server-proxy: jekyll-serve <port> <base_url>
+# Serves the Jekyll site in $JEKYLL_SITE_DIR (default: the repo directory)
+# under <base_url>jekyll so links work through the Jupyter proxy.
+set -euo pipefail
+
+PORT="$1"
+BASE_URL="${2%/}/jekyll"
+SITE_DIR="${JEKYLL_SITE_DIR:-${REPO_DIR:-$HOME}}"
+
+cd "$SITE_DIR"
+
+JEKYLL=(jekyll)
+if [ -f Gemfile ]; then
+    JEKYLL=(bundle exec jekyll)
+fi
+
+exec "${JEKYLL[@]}" serve \
+    --host 127.0.0.1 \
+    --port "$PORT" \
+    --baseurl "$BASE_URL" \
+    --force_polling
